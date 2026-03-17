@@ -177,7 +177,7 @@ class Qwen3ASRRealtimeMultiModalProcessor(Qwen3ASRMultiModalProcessor):
     dummy_inputs=Qwen3ASRDummyInputsBuilder,
 )
 class Qwen3ASRRealtimeGeneration(Qwen3ASRForConditionalGeneration, SupportsRealtime):
-    realtime_max_tokens = 64
+    realtime_max_tokens = 384
 
     def __init__(self, *, vllm_config: VllmConfig, prefix: str = ""):
         super().__init__(vllm_config=vllm_config, prefix=prefix)
@@ -195,7 +195,7 @@ class Qwen3ASRRealtimeGeneration(Qwen3ASRForConditionalGeneration, SupportsRealt
         tokenizer = cached_tokenizer_from_config(model_config)
 
         # Use a small segment size for low-latency streaming.
-        segment_duration_s = 5.0
+        segment_duration_s = 32.0
         buffer = Qwen3ASRRealtimeBuffer(
             sampling_rate=sampling_rate,
             segment_duration_s=segment_duration_s,
